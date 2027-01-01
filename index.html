@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money stories</title>
+<meta name="description" content="One sourced money story for each day, with one job to do.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--red:#c9182b;--dark:#7d0a1a;--ink:#1a0f12;--gold:#ffc928}
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.08;font-stretch:118%;font-weight:850;text-wrap:balance}p{margin:0;max-width:60ch}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header,main{padding:clamp(28px,5vw,64px) max(18px,calc((100vw - 1040px)/2))}header{background:var(--red);color:#fff}
+header h1{font-size:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(28px,5vw,56px)}
+select{font:700 16px Archivo,sans-serif;height:44px;border:0;border-radius:22px;padding:0 16px;background:var(--dark);color:#fff}
+#now h2{font-size:clamp(34px,6vw,68px);margin:10px 0 18px;max-width:13em}#now .t{font-size:20px}.job{display:inline-block;background:var(--gold);color:var(--ink);border-radius:16px;padding:14px 18px;margin:22px 0 16px;font-weight:700}#now .s{font-size:15px}
+#list{list-style:none;margin:0;padding:0}#list a{display:grid;grid-template-columns:72px minmax(0,1fr) 130px;gap:16px;padding:15px 0;border-bottom:1px solid #e3cdd0;text-decoration:none;align-items:baseline}
+#list a:hover h3{text-decoration:underline}#list h3{font-size:20px}#list b{font-variant-numeric:tabular-nums}#list span{text-align:right;font-size:15px}#list .w b,#list .w span{color:var(--red);font-weight:700}#list [aria-current]{background:var(--gold);margin:0 -12px;padding-inline:12px;border-radius:14px}
+main>p{margin-top:28px;font-size:15px}
+@media(max-width:560px){#list a{grid-template-columns:54px minmax(0,1fr)}#list span{grid-column:2;text-align:left;margin-top:-12px}}
+</style>
+</head>
+<body>
+<header><div class="top"><h1>Money stories</h1><select id="m" aria-label="Month"></select></div><div id="now" aria-live="polite"><p>Loading…</p></div></header>
+<main><ol id="list"></ol><p>These are traditions, reports and biographies. They do not prove that a habit makes anyone rich, and they are not financial advice. Apps can read each month as a file: <a id="raw" href="months.json">months.json</a>.</p></main>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const day=(s,o)=>new Date(s+'T12:00').toLocaleDateString('en-US',o),n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+const get=async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.json()};
+let cur,months;
+const pick=()=>{const want=location.hash.slice(1),s=cur.stories.find(x=>x.date===want)||cur.stories.find(x=>x.date===today)||cur.stories[0],a=el('a','Source: '+s.source.name);
+  if(/^https:\/\//.test(s.source.url))a.href=s.source.url;const src=el('p','','s');src.append(a);
+  $('now').replaceChildren(el('p',day(s.date,{weekday:'long',month:'long',day:'numeric'})+(s.date===today?', today':'')+'. '+s.kind),el('h2',s.title),el('p',s.text,'t'),el('p',s.job,'job'),src);
+  $('list').replaceChildren(...cur.stories.map(x=>{const li=el('li'),l=el('a','',x.kind==='Warning'?'w':'');l.href='#'+x.date;if(x===s)l.setAttribute('aria-current','true');l.append(el('b',day(x.date,{weekday:'short',day:'numeric'})),el('h3',x.title),el('span',x.kind));li.append(l);return li}))};
+const load=async m=>{cur=await get(m+'.json');$('m').value=m;$('raw').href=m+'.json';$('raw').textContent=m+'.json';pick()};
+const fail=()=>$('now').replaceChildren(el('p','The stories did not load. Please refresh the page.'));
+const month=()=>{const h=location.hash.slice(1,8);return months.includes(h)?h:months.includes(today.slice(0,7))?today.slice(0,7):months.at(-1)};
+get('months.json').then(a=>{months=a;$('m').replaceChildren(...a.map(x=>{const o=el('option',day(x+'-01',{month:'long',year:'numeric'}));o.value=x;return o}));return load(month())}).catch(fail);
+$('m').addEventListener('change',e=>{location.hash=e.target.value+'-01'});
+addEventListener('hashchange',()=>{if(!cur)return;const m=month();(m===cur.month?Promise.resolve(pick()):load(m)).then(()=>scrollTo(0,0)).catch(fail)});
+}
+</script>
+</body>
+</html>
