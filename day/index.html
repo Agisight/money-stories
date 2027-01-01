@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The money day</title>
+<meta name="description" content="A story, a job that earns and one number in the evening. Your numbers stay on your device.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a0f12">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--red:#c9182b;--dark:#7d0a1a;--ink:#1a0f12;--gold:#ffc928;--jade:#0b7557;--line:#e9c9cc}
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:var(--red);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.06;text-wrap:balance;font-stretch:118%;font-weight:850}p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#app{max-width:480px;margin:auto;background:#fff;min-height:100dvh;display:flex;flex-direction:column}#scr{flex:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 8px 8px}.days button{height:54px;font-weight:700;font-size:14px;line-height:1.2;border-radius:12px;position:relative}.days b{display:block;font-size:17px}.days [aria-pressed=true]{background:var(--gold);color:var(--ink)}.days .d::after{content:"";position:absolute;left:50%;bottom:3px;width:14px;height:3px;margin-left:-7px;background:currentColor;border-radius:2px}
+.tabs{position:sticky;bottom:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}.tabs button{height:48px;font-weight:700;border-radius:14px;font-size:15px}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.story{background:var(--red);color:#fff;padding:24px 20px 26px}.story h1{font-size:34px;margin:8px 0 12px}.story a{display:inline-block;margin-top:12px;font-size:14px}
+.sec{padding:22px 20px}.sec h2{font-size:22px;margin-bottom:8px}.sec+.sec{border-top:1px solid var(--line)}.job{background:var(--gold)}.small{font-size:14px;margin-top:10px}
+.big{display:block;width:100%;min-height:52px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;margin-top:14px;padding:12px;text-align:center;text-decoration:none}.big.ok{background:var(--jade)}.big.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}label{font-weight:700;font-size:14px}input,select{display:block;width:100%;height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:700 18px Archivo,sans-serif;padding:0 12px;margin-top:4px}#in,#out{font-size:22px}input:disabled{background:#f4ecec}.w{grid-column:1/-1}
+.pct{display:flex;gap:8px;margin:14px 0 10px;align-items:center;flex-wrap:wrap}.pct button{border:2px solid var(--ink);border-radius:22px;padding:8px 14px;font-weight:700;min-height:44px}.pct [aria-pressed=true]{background:var(--ink);color:#fff}
+.net{font-size:38px;font-weight:850;font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.minus{color:var(--red)}.plus{color:var(--jade)}
+.wk button{display:grid;grid-template-columns:62px 1fr auto;gap:10px;width:100%;text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);align-items:baseline}.wk b{color:var(--red)}.wk i{font-style:normal;font-size:14px}
+.it{display:flex;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.it p{flex:1;overflow-wrap:anywhere}.it button{background:var(--ink);color:#fff;border-radius:22px;padding:8px 14px;font-weight:700;min-height:44px}.it .ok{background:var(--jade)}.it .rm{background:#fff;color:var(--ink);text-decoration:underline;padding:8px 4px}.it button:disabled{background:#eadfe0;color:#5c484b;cursor:default}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:9px 0 9px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:14px}
+.jar{background:var(--ink);color:#fff;display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:center;padding:22px 20px}.jar .net{color:var(--gold);font-size:29px}svg{display:block;width:100%}
+.cn{background:var(--red);color:#fff}.cn .it{border-color:#e2717d}.cn .it:last-of-type{border:0}.cn .big,.cn .it button{background:var(--gold);color:var(--ink)}.cn .it .ok{background:#fff;color:var(--jade)}
+#warn{background:var(--gold);padding:12px 20px;font-weight:700}#warn:empty{display:none}
+</style>
+</head>
+<body>
+<div id="app"><div class="days" id="days" role="group" aria-label="Last seven days"></div><div id="warn" role="status"></div><main id="scr"></main><nav class="tabs" id="tabs" aria-label="Sections"></nav></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='money-day.v1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-'),at=s=>new Date(s+'T12:00'),fmt=(s,o)=>at(s).toLocaleDateString('en-US',o);
+const fresh=()=>({v:1,cur:'$',goal:100000,pct:10,days:{},things:[],cn:[]});
+const clean=o=>{if(!o||o.v!==1||typeof o.days!=='object'||!o.days||!Array.isArray(o.things))throw Error('bad');const f=fresh(),n=v=>Number.isFinite(+v)?Math.max(0,Math.round(+v)):0,P=p=>[5,10,25].includes(p)?p:10;
+  f.cur=String(o.cur||'$').slice(0,4);f.goal=n(o.goal)||f.goal;f.pct=P(o.pct);
+  for(const[k,x]of Object.entries(o.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&x)f.days[k]={done:!!x.done,in:n(x.in),out:n(x.out),pct:P(x.pct),closed:!!x.closed};
+  f.things=o.things.slice(0,500).map(t=>({name:String(t.name||'').slice(0,60),v:VERB[t.v]?t.v:'Keep',price:n(t.price),done:!!t.done}));f.cn=CN.map(c=>c[0]).filter(k=>Array.isArray(o.cn)&&o.cn.includes(k));return f};
+const CN=[['debt','2027-02-05','Settle your debts','Starting the year with unpaid debts is considered shameful. If you cannot pay, agree on a date.','https://eresources.nlb.gov.sg/infopedia/articles/SIP_948__2009-01-02.html','National Library Board Singapore'],['trash','2027-02-10','Carry out the rubbish','On the fifth day of the new year, people throw rubbish out to send poverty away with it.','https://news.cgtn.com/news/3d3d674d3067544e32457a6333566d54/index.html','CGTN'],['door','2027-02-10','Open the door to the God of Wealth','Doors and windows are opened, fruit and sweets are set out, and many shops reopen. Make your first offer of the year.','https://news.cgtn.com/news/3d3d674d3067544e32457a6333566d54/index.html','CGTN']];
+const left=k=>Math.round((at(k)-at(today))/864e5),cnOn=()=>today<='2027-02-20';
+const VERB={Keep:0,Move:['Move it','Moved'],Sell:['Sold it','Sold'],'Throw away':['It’s gone','Gone'],Buy:['Bought it','Bought']};
+let st=fresh(),warn='',today=iso(new Date()),day=today,tab='Today',months={};
+const read=()=>{let raw=null;try{raw=localStorage.getItem(KEY);if(raw)st=clean(JSON.parse(raw));else st=fresh()}catch{if(raw!==null){try{localStorage.setItem(KEY+'.broken',raw)}catch{}warn='Saved numbers could not be read. A copy was kept, and a new ledger was started.'}else warn='This browser does not allow saving. Your numbers will be lost when you close the page.'}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));if(!/could not be read/.test(warn))warn=''}catch{warn='Your numbers were not saved. Free some space or leave private mode.'}$('warn').textContent=warn};
+// amounts are whole cents
+const cents=s=>{const t=String(s).replace(/[\s\u00a0']/g,'').replace(/,(\d{1,2})$/,'.$1').replace(/,/g,'');return /^\d{0,10}(\.\d{0,2})?$/.test(t)&&/\d/.test(t)?Math.round(+t*100):t===''?0:null};
+const M=c=>{const a=Math.abs(c)/100,s=a.toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});return (c<0?'−':'')+(st.cur.length>1||st.cur==='₽'?s+'\u00a0'+st.cur:st.cur+s)};
+const raw=c=>c?String(c/100):'',D=k=>st.days[k]||{done:false,in:0,out:0,pct:st.pct,closed:false},edit=()=>st.days[day]??=D(day),put=x=>Math.round(x.in*x.pct/100);
+const sum=v=>st.things.reduce((a,t)=>a+(t.v===v&&t.done?t.price:0),0),free=()=>sum('Sell')-sum('Buy'),jar=()=>Object.values(st.days).reduce((a,x)=>a+(x.closed?put(x):0),0)+free();
+const story=k=>months[k.slice(0,7)]?.find(s=>s.date===k),loading=k=>!(k.slice(0,7) in months);
+const getM=async m=>{if(m in months)return;try{const r=await fetch('../'+m+'.json',{cache:'no-cache'});if(!r.ok&&r.status!==404)throw 0;months[m]=r.ok?(await r.json()).stories:[]}catch{months[m]=null}show(true)};
+const cnt=()=>{const x=D(day),n=x.in-x.out;return `<p>The number</p><p class="net ${n<0?'minus':'plus'}">${n>0?'+':''}${esc(M(n))}</p><p>Put away ${x.pct}% of what came in: <b>${esc(M(put(x)))}</b></p>`};
+const cn=()=>cnOn()?`<section class="sec cn"><h2>Chinese New Year: February 6</h2><p>${left('2027-02-06')>0?left('2027-02-06')+(left('2027-02-06')===1?' day':' days')+' to go. ':''}Three customs about money.</p>${CN.map(([k,d,t,x,u,n])=>{const on=st.cn.includes(k);return `<div class="it"><p><b>${t}</b><br>${k==='debt'?'By ':''}${fmt(d,{month:'long',day:'numeric'})}. ${x} <a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a></p><button type="button" class="${on?'ok':''}" data-cn="${k}" aria-pressed="${on}" aria-label="${t}">${on?'Done':'Do it'}</button></div>`}).join('')}<p class="small">These are customs, not a promise of money.</p></section>`:'';
+const S={Today(){const s=story(day),x=D(day),t=day===today,bad=months[day.slice(0,7)]===null;
+  return `<div class="story"><p>${esc(fmt(day,{weekday:'long',month:'long',day:'numeric'}))}${s?', '+esc(s.kind):''}</p>${s?`<h1>${esc(s.title)}</h1><p>${esc(s.text)}</p>${/^https:\/\//.test(s.source.url)?`<a href="${esc(s.source.url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(s.source.name)}</a>`:''}`:`<h1>${loading(day)?'Loading the story':bad?'The story did not load':'No story for this day'}</h1><p>${bad?'Check your connection. You can still close the day below.':'The count below still works.'}</p>`}</div>
+<section class="sec job"><h2>${t?'Today’s job':'The job'}</h2><p>${s?esc(s.job):'Do one thing that can bring in money.'}</p><button type="button" class="big ${x.done?'ok':''}" data-a="done">${x.done?'Done. Undo':'I did it'}</button></section>
+<section class="sec"><h2>Evening count</h2><div class="io"><label>Came in, ${esc(st.cur)}<input id="in" inputmode="decimal" autocomplete="off" value="${raw(x.in)}" ${x.closed?'disabled':''}></label><label>Went out, ${esc(st.cur)}<input id="out" inputmode="decimal" autocomplete="off" value="${raw(x.out)}" ${x.closed?'disabled':''}></label></div>
+<div class="pct" role="group" aria-label="Share to put away">${[5,10,25].map(p=>`<button type="button" data-pct="${p}" aria-pressed="${x.pct===p}" ${x.closed?'disabled':''}>${p}%</button>`).join('')}<span>to put away</span></div><div id="cnt" aria-live="polite">${cnt()}</div>
+<button type="button" class="big ${x.closed?'ok':''}" data-a="close">${x.closed?'Day closed. Change it':'Close the day'}</button><p class="small">Move the money yourself: this page only counts. With debts or a small income, start at 5%.</p></section>${cnOn()&&left('2027-02-05')>=0&&!st.cn.includes('debt')&&t?`<section class="sec cn"><h2>${left('2027-02-05')===0?'Today is the last day to clear old debts':left('2027-02-05')+(left('2027-02-05')===1?' day':' days')+' to clear old debts'}</h2><p>In Chinese custom, debts are settled before the new year begins on February 6.</p><button type="button" class="big" data-tab="Room">See the customs</button></section>`:''}`},
+Stories(){const m=months[today.slice(0,7)]||[],l=m.filter(s=>s.date<=today).reverse();return `<section class="sec"><h1 style="font-size:28px">Stories so far this month</h1><p class="small">A new one opens each day. <a href="../">See the whole month</a></p></section><div class="wk">${l.map(s=>`<button type="button" data-day="${esc(s.date)}"><b>${esc(fmt(s.date,{weekday:'short',day:'numeric'}))}</b><span>${esc(s.title)}</span><i>${D(s.date).done?'Done':''}</i></button>`).join('')||'<p class="sec">No stories loaded yet.</p>'}</div>`},
+Room(){return `<section class="sec"><h1 style="font-size:28px">Clear the room once a week</h1><p style="margin:8px 0 16px">Walk around and write down what you see. Feng shui custom: keep the entrance clear, and face the door from your desk with a wall behind you.</p>
+<form id="add" class="io"><label class="w">Thing<input id="tn" maxlength="60" autocomplete="off" placeholder="Old bike"></label><label>Decision<select id="tv">${Object.keys(VERB).map(v=>`<option${v==='Sell'?' selected':''}>${v}</option>`).join('')}</select></label><label>Price, ${esc(st.cur)}<input id="tp" inputmode="decimal" autocomplete="off"></label><button class="big w" style="margin:0">Add it</button></form><p id="te" role="status" class="small"></p></section>
+<section class="sec"><h2>From sales: ${esc(M(free()))}</h2>${st.things.map((t,i)=>{const lock=t.v==='Buy'&&!t.done&&free()<t.price,b=VERB[t.v];return `<div class="it"><p><b>${esc(t.name)}</b><br>${t.v}${t.price?', '+esc(M(t.price)):''}</p>${t.done?'':`<button type="button" class="rm" data-rm="${i}" aria-label="Remove ${esc(t.name)}">Remove</button>`}${b?`<button type="button" class="${t.done?'ok':''}" data-t="${i}" aria-pressed="${t.done}" ${lock?'disabled':''}>${lock?'Sell first':b[t.done?1:0]}</button>`:''}</div>`}).join('')||'<p>Nothing on the list yet.</p>'}</section>${cn()}`},
+Ledger(){const j=jar(),k=Math.max(0,Math.min(1,j/st.goal)),r=Object.entries(st.days).filter(e=>e[1].closed).sort((a,b)=>a[0]<b[0]?1:-1);
+  return `<div class="jar"><svg viewBox="0 0 120 130" role="img" aria-label="Jar, ${Math.round(k*100)}% of the goal"><clipPath id="jc"><path d="M34 26Q-8 76 34 122H86Q128 76 86 26Z"/></clipPath><path d="M34 26Q-8 76 34 122H86Q128 76 86 26Z" fill="#7d0a1a"/><rect clip-path="url(#jc)" y="${122-96*k}" width="120" height="100" fill="#ffc928"/><path d="M28 12H92V28H28Z" fill="#c9182b"/><path d="M48 18H72V22H48Z" fill="#1a0f12"/></svg><div><p>In the jar</p><p class="net">${esc(M(j))}</p><p>of ${esc(M(st.goal))}</p></div></div>
+<section class="sec">${r.length?`<table><thead><tr><th>Day</th><th>In</th><th>Out</th><th>Put away</th></tr></thead><tbody>${r.map(([d,x])=>`<tr><td>${esc(fmt(d,{month:'short',day:'numeric'}))}</td><td>${esc(M(x.in))}</td><td>${esc(M(x.out))}</td><td>${esc(M(put(x)))}</td></tr>`).join('')}</tbody></table>`:'<p>Close your first day and it will appear here.</p>'}<p class="small">From the room: ${esc(M(free()))}</p></section>
+<section class="sec"><h2>Settings</h2><div class="io"><label>Currency<select id="cur">${[...new Set(['$','€','£','₽','₪','₸','AED',st.cur])].map(c=>`<option${c===st.cur?' selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Goal<input id="goal" inputmode="decimal" autocomplete="off" value="${raw(st.goal)}"></label></div>
+<a class="big" href="reminders.ics">Add three daily reminders to your calendar</a><p class="small">At 7:00, 12:00 and 20:00. Skip this if you prefer silence.</p></section>
+<section class="sec"><h2>Your numbers stay here</h2><p>They are saved only in this browser and are never sent anywhere. Clearing browser data deletes them, so save a copy now and then.</p><button type="button" class="big" data-a="export">Save a copy</button><label class="big alt" style="font-size:16px;cursor:pointer">Restore from a copy<input id="file" type="file" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0;margin:0;padding:0;border:0"></label><button type="button" class="big alt" data-a="wipe">Delete everything</button></section>`}};
+const show=quiet=>{const f=document.activeElement;if(quiet&&f&&/INPUT|SELECT/.test(f.tagName))return;
+  $('warn').textContent=warn;
+  $('days').innerHTML=Array.from({length:7},(_,i)=>{const d=at(today);d.setDate(d.getDate()-6+i);const k=iso(d),x=D(k);return `<button type="button" data-day="${k}" aria-label="${esc(fmt(k,{weekday:'long',month:'long',day:'numeric'}))}${x.closed?', closed':''}" aria-pressed="${k===day}" class="${x.closed?'d':''}">${esc(fmt(k,{weekday:'short'}))}<b>${d.getDate()}</b></button>`}).join('');
+  $('tabs').innerHTML=Object.keys(S).map(t=>`<button type="button" data-tab="${t}" aria-pressed="${t===tab}">${t}</button>`).join('');$('scr').innerHTML=S[tab]()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;let sel='';
+  if(q.day){day=q.day;tab='Today';getM(day.slice(0,7));scrollTo(0,0)}
+  else if(q.tab){tab=q.tab;scrollTo(0,0);sel=`[data-tab="${tab}"]`}
+  else if(q.pct){edit().pct=st.pct=+q.pct;sel=`[data-pct="${q.pct}"]`}
+  else if(q.a==='done'){const x=edit();x.done=!x.done;sel='[data-a=done]'}
+  else if(q.a==='close'){const bad=!D(day).closed&&['in','out'].find(i=>cents($(i).value)===null);if(bad){$('cnt').innerHTML='<p><b>Please enter a plain number, like 1250 or 12.50.</b></p>';$(bad).focus();return}const x=edit();x.closed=!x.closed;sel='[data-a=close]'}
+  else if(q.t){const t=st.things[+q.t];t.done=!t.done;sel=`[data-t="${q.t}"]`}
+  else if(q.cn)st.cn=st.cn.includes(q.cn)?st.cn.filter(k=>k!==q.cn):[...st.cn,q.cn],sel=`[data-cn="${q.cn}"]`;
+  else if(q.rm)st.things.splice(+q.rm,1);
+  else if(q.a==='export'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));a.download='money-day-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}
+  else if(q.a==='wipe'){if(!confirm('Delete all days, things and the jar from this device? This cannot be undone.'))return;st=fresh()}
+  else return;
+  save();show();if(sel)document.querySelector(sel)?.focus({preventScroll:true})});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='in'||i==='out'){const c=cents(e.target.value);if(c===null){$('cnt').innerHTML='<p><b>Please enter a plain number, like 1250 or 12.50.</b></p>';return}edit()[i]=c;save();$('cnt').innerHTML=cnt()}});
+document.addEventListener('change',async e=>{const i=e.target.id;
+  if(i==='cur'){st.cur=e.target.value;save();show()}
+  if(i==='goal'){const c=cents(e.target.value);if(c)st.goal=c;save();show()}
+  if(i==='file'){const f=e.target.files[0];if(!f)return;try{const n=clean(JSON.parse(await f.text()));if(Object.keys(st.days).length+st.things.length&&!confirm('Replace the numbers on this device with the copy?')){e.target.value='';return}st=n;warn='';save();show()}catch{$('warn').textContent='This file is not a copy of The money day. Nothing was changed.';scrollTo(0,0)}}});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('tn').value.trim(),c=cents($('tp').value),v=$('tv').value;
+  if(!n){$('te').textContent='Name the thing first.';$('tn').focus();return}if(c===null||(v==='Buy'&&!c)){$('te').textContent='Enter a price, like 60 or 12.50.';$('tp').focus();return}
+  st.things.unshift({name:n,v,price:v==='Sell'||v==='Buy'?c:0,done:false});save();show();$('tn').focus()});
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();show(true)}});
+const tick=()=>{const n=iso(new Date());if(n!==today){if(day===today)day=n;today=n;getM(today.slice(0,7));show(true)}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setInterval(tick,60000);
+read();show();getM(today.slice(0,7));
+}
+</script>
+</body>
+</html>

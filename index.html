@@ -17,13 +17,13 @@ select{font:700 16px Archivo,sans-serif;height:44px;border:0;border-radius:22px;
 #now h2{font-size:clamp(34px,6vw,68px);margin:10px 0 18px;max-width:13em}#now .t{font-size:20px}.job{display:inline-block;background:var(--gold);color:var(--ink);border-radius:16px;padding:14px 18px;margin:22px 0 16px;font-weight:700}#now .s{font-size:15px}
 #list{list-style:none;margin:0;padding:0}#list a{display:grid;grid-template-columns:72px minmax(0,1fr) 130px;gap:16px;padding:15px 0;border-bottom:1px solid #e3cdd0;text-decoration:none;align-items:baseline}
 #list a:hover h3{text-decoration:underline}#list h3{font-size:20px}#list b{font-variant-numeric:tabular-nums}#list span{text-align:right;font-size:15px}#list .w b,#list .w span{color:var(--red);font-weight:700}#list [aria-current]{background:var(--gold);margin:0 -12px;padding-inline:12px;border-radius:14px}
-main>p{margin-top:28px;font-size:15px}
+.go{display:inline-block;background:var(--ink);color:#fff;font-weight:800;text-decoration:none;border-radius:16px;padding:15px 22px;margin-bottom:24px}main>p{margin-top:28px;font-size:15px}
 @media(max-width:560px){#list a{grid-template-columns:54px minmax(0,1fr)}#list span{grid-column:2;text-align:left;margin-top:-12px}}
 </style>
 </head>
 <body>
 <header><div class="top"><h1>Money stories</h1><select id="m" aria-label="Month"></select></div><div id="now" aria-live="polite"><p>Loading…</p></div></header>
-<main><ol id="list"></ol><p>These are traditions, reports and biographies. They do not prove that a habit makes anyone rich, and they are not financial advice. Apps can read each month as a file: <a id="raw" href="months.json">months.json</a>.</p></main>
+<main><a class="go" href="day/">Start your money day</a><ol id="list"></ol><p>These are traditions, reports and biographies. They do not prove that a habit makes anyone rich, and they are not financial advice. Apps can read each month as a file: <a id="raw" href="months.json">months.json</a>.</p></main>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
