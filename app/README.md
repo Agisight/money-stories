@@ -1,8 +1,12 @@
 # Files for the app
 
 - `catalog.json`: what the app can download, with the size and SHA-256 of every file.
-- `en/`, `es/`: one folder for each language. `base.json` holds the interface words and the first three cards. Each month of stories is its own file, such as `2027-01.json`.
-- `voices/`: one voice for each language.
+- `en/`: the stories in English. `base.json` holds the first three cards. Each month is its own file, such as `2027-01.json`, and lists the pictures it needs.
+- `es/`, `ru/`: the same files in other languages. `base.json` also holds the interface words. A month without a translation here is translated by the phone.
+- `pictures/`: one JPEG for each picture. A new picture gets a new name.
+- `voices/`: one voice for each language that has one.
+
+The newest 60 months stay here. Older months leave the catalog, and kept stories stay on the phone.
 
 The voice model is not in this folder because of its size. It is in the release [`voice-v1`](https://github.com/Agisight/money-stories/releases/tag/voice-v1).
 
