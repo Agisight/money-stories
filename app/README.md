@@ -8,10 +8,17 @@
 
 The newest 60 months stay here. Older months leave the catalog, and kept stories stay on the phone.
 
-The voice model is not in this folder because of its size. It is in the release [`voice-v1`](https://github.com/Agisight/money-stories/releases/tag/voice-v1).
+The voice model is not in this folder because of its size. It is in the release [`voice-v2`](https://github.com/Agisight/money-stories/releases/tag/voice-v2).
 
 ## Voice
 
-The model is [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) by hexgrad, in the 8-bit ONNX form from [onnx-community](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX). The model and the voices are under the Apache License 2.0, see `LICENSE-kokoro.txt`. The model file is unchanged, only renamed. The voices are unchanged.
+The phone turns the text into speech by itself. Every voice here is made by AI, not by a person.
 
-`say` in each story holds the sound numbers that the model reads, line by line.
+The model is [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) by Supertone Inc. It is under the BigScience Open RAIL-M license, see `LICENSE-supertonic.txt`. Anyone who uses the model must keep to the use restrictions in Attachment A of that license.
+
+Changes to the original files:
+
+- `duration.onnx`, `encoder.onnx`, `estimator.onnx` and `vocoder.onnx` are the 8-bit version from [sherpa-onnx](https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11), only renamed.
+- `letters.bin` and `voices/F1.bin` hold the same numbers as `unicode_indexer.json` and `voice_styles/F1.json`, in a shorter form.
+
+`read` in a story holds names and numbers that the voice reads in another spelling.
